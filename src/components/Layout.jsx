@@ -1,8 +1,10 @@
 import { Link, useLocation } from 'react-router-dom';
-import { DocumentDuplicateIcon, PhotoIcon } from '@heroicons/react/24/outline';
+import { DocumentDuplicateIcon, PhotoIcon, Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
+import { useState } from 'react';
 
 const Layout = ({ children }) => {
   const location = useLocation();
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-gray-100">
@@ -21,7 +23,8 @@ const Layout = ({ children }) => {
               </Link>
             </div>
             
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center">
+              {/* Desktop Navigation */}
               <div className="hidden sm:flex items-center space-x-6">
                 <Link
                   to="/"
@@ -47,6 +50,51 @@ const Layout = ({ children }) => {
                   <span>Image to PDF</span>
                 </Link>
               </div>
+
+              {/* Mobile Menu Button */}
+              <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="sm:hidden p-2 rounded-md text-gray-600 hover:text-blue-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                {isOpen ? (
+                  <XMarkIcon className="h-6 w-6" />
+                ) : (
+                  <Bars3Icon className="h-6 w-6" />
+                )}
+              </button>
+
+              {/* Mobile Navigation */}
+              {isOpen && (
+                <div className="absolute top-16 left-0 right-0 bg-white border-b border-gray-200 sm:hidden">
+                  <div className="px-4 py-2 space-y-2">
+                    <Link
+                      to="/"
+                      onClick={() => setIsOpen(false)}
+                      className={`flex items-center p-2 rounded-md ${
+                        location.pathname === '/'
+                          ? 'text-blue-600 bg-blue-50'
+                          : 'text-gray-600 hover:text-blue-600 hover:bg-gray-50'
+                      } transition-colors duration-200`}
+                    >
+                      <DocumentDuplicateIcon className="w-5 h-5 mr-2" />
+                      <span>Merge PDFs</span>
+                    </Link>
+                    
+                    <Link
+                      to="/convert"
+                      onClick={() => setIsOpen(false)}
+                      className={`flex items-center p-2 rounded-md ${
+                        location.pathname === '/convert'
+                          ? 'text-blue-600 bg-blue-50'
+                          : 'text-gray-600 hover:text-blue-600 hover:bg-gray-50'
+                      } transition-colors duration-200`}
+                    >
+                      <PhotoIcon className="w-5 h-5 mr-2" />
+                      <span>Image to PDF</span>
+                    </Link>
+                  </div>
+                </div>
+              )}
               
               <div className="flex sm:ml-6">
                 <a
